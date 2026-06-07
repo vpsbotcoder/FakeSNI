@@ -117,10 +117,8 @@ func (p *Proxy) handle(ctx context.Context, in *net.TCPConn) {
 			return
 		}
 	case <-time.After(timeout):
-		cs.finish(ErrBypassTimeout)
 		p.inj.remove(cs)
-		log.Printf("bypass timeout for %s:%d", p.cfg.ConnectIP, p.cfg.ConnectPort)
-		return
+		log.Printf("bypass timeout for %s:%d (proceeding)", p.cfg.ConnectIP, p.cfg.ConnectPort)
 	}
 	// Remove from the tracking map so further packets take the fast path.
 	p.inj.remove(cs)
